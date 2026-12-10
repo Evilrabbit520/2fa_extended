@@ -36,15 +36,15 @@ make
 c++ -std=c++17 -O2 main.cpp src/ProgressBar.cpp -o 2fa
 ```
 
-版本号在编译时注入：`CMakeLists.txt` 的 `project(2fa VERSION 1.0.0 ...)` 会通过
-`-DTFA_VERSION="1.0.0"` 编译宏传给代码；手动编译时使用
+版本号在编译时注入：`CMakeLists.txt` 的 `project(2fa VERSION 1.0.1 ...)` 会通过
+`-DTFA_VERSION="1.0.1"` 编译宏传给代码；手动 `c++` 编译时使用
 [include/version.h](include/version.h) 里的默认值 `1.0.0`。发版时改
 `CMakeLists.txt` 里的 `VERSION` 即可，用 `./2fa -v` 查看。
 
 ## Usage (使用方法)
 
 ```text
-2fa 1.0.0
+2fa 1.0.1
 
 Usage: 2fa [option]...
 
@@ -69,7 +69,7 @@ Without arguments 2fa asks for a key and prints its code.
 ./2fa -n GitHub          # your dynamic token:123456
 ./2fa -n GitHub -c       # 输出并复制到剪贴板
 ./2fa -all               # Name: GitHub, Token: 123456
-./2fa -v                 # 2fa 1.0.0
+./2fa -v                 # 2fa 1.0.1
 ./2fa                    # 交互式：输入密钥 -> 是否保存 -> 输出动态码
 ```
 
