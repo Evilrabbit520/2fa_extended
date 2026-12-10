@@ -17,6 +17,7 @@ Authenticator、1Password、Aegis 等应用（SHA-1 / 30 秒周期 / 6 位数字
 - `-c` / 把动态码复制到系统剪贴板（macOS `pbcopy`、Windows 剪贴板、
   Linux `wl-copy` / `xclip` / `xsel`）
 - 30 秒倒计时进度条：默认只在终端中显示，`-p` 强制显示，`-q` 关闭
+- `-v` / 显示版本号，`-h` / 显示帮助
 - 在终端中输入密钥时关闭回显；保存密钥后自动把密钥文件权限收紧为 `0600`（POSIX）
 
 ## Build (构建)
@@ -64,7 +65,7 @@ Without arguments 2fa asks for a key and prints its code.
 示例：
 
 ```shell
-./2fa -a GitHub          # 提示输入密钥，保存为 GitHub
+./2fa -a GitHub          # 提示输入密钥，保存为 GitHub 并输出动态码
 ./2fa -l                 # GitHub
 ./2fa -n GitHub          # your dynamic token:123456
 ./2fa -n GitHub -c       # 输出并复制到剪贴板
