@@ -5,7 +5,7 @@
  * 
  * @brief Byte-related operations.
  * 
- * @copyright The contents of this file have been placed into the public domain;see the file COPYING for more details.
+ * @copyright Licensed under the Apache License, Version 2.0; see the file LICENSE for details.
  * 
  */
 

@@ -1,16 +1,20 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.10)
 
-project(2fa)
+project(2fa VERSION 1.0.0 LANGUAGES CXX)
 
-SET(CMAKE_BUILD_TYPE "Release")
-# add_compile_options(-I/opt/homebrew/Cellar/nlohmann-json/3.9.1_1/include -std=c++11)
-include_directories(include)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-aux_source_directory(. ROOT)
-aux_source_directory(src SRCDIR)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type" FORCE)
+endif()
 
-#add_executable(CPPLearn source/main.cpp)
+add_executable(2fa
+    main.cpp
+    src/ProgressBar.cpp
+)
 
-message("tests----------------------")
+target_include_directories(2fa PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
-add_executable(2fa ${ROOT} ${SRCDIR})
+target_compile_definitions(2fa PRIVATE TFA_VERSION="${PROJECT_VERSION}")
